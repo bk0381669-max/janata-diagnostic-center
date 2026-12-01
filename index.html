@@ -93,6 +93,10 @@
         padding: 5px 10px; border-radius: 8px;
       }
       nav.mainnav a:hover { background: var(--surface-2); }
+      @media (max-width: 640px) {
+        nav.mainnav { gap: 2px; padding: 0 10px 6px; }
+        nav.mainnav a { font-size: .84rem; padding: 4px 8px; }
+      }
 
       .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
 
@@ -117,9 +121,11 @@
       }
       .cta-row { display: flex; gap: 10px; flex-wrap: wrap; }
       @media (max-width: 640px) {
-        .hero { padding: 20px 0 18px; }
+        .hero { padding: 14px 0 14px; }
         .hero-in { gap: 12px; }
-        .hero img.logo-big { width: 84px; height: 84px; }
+        .hero img.logo-big { width: 68px; height: 68px; }
+        .hero .tagline { margin-bottom: 10px; }
+        .chips { margin-bottom: 10px; }
         .hero .cta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
         .hero .cta-row .btn { justify-content: center; text-align: center; padding: 10px 8px; font-size: .94rem; }
         .hero .cta-row .btn-call { grid-column: 1 / -1; }
@@ -193,6 +199,13 @@
       .pcat.c6 h3 { background: #8a5a12; }
       .pcat.c7 h3 { background: #3f6d1e; }
       .pcat.c8 h3 { background: #5b4a8a; }
+      .pcat.c9 h3 { background: #b3541e; }
+      .pcat.c10 h3 { background: #205e63; }
+      .pcat.c11 h3 { background: #704214; }
+      .pcat.c12 h3 { background: #8e244d; }
+      .pcat.c13 h3 { background: #455a64; }
+      .pcat.c14 h3 { background: #5d4037; }
+      table.price td .tbn { color: var(--ink-soft); font-size: .88em; }
       @media (prefers-color-scheme: dark) {
         .pcat h3 { filter: brightness(1.25); }
       }
@@ -290,6 +303,19 @@
       }
       .staff-form input[type="file"] { font: inherit; font-size: .9rem; }
       .staff-form button[type="submit"] { border: none; cursor: pointer; font: inherit; }
+      .admin-gate {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 18px; margin-top: 14px;
+      }
+      .admin-gate h3 { margin: 0 0 8px; font-size: 1.05rem; }
+      .admin-gate p { margin: 0 0 12px; color: var(--ink-soft); font-size: .92rem; }
+      .gate-row { display: flex; gap: 8px; flex-wrap: wrap; }
+      .gate-row input {
+        font: inherit; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 8px;
+        background: var(--surface); color: var(--ink); width: 160px; letter-spacing: .3em;
+      }
+      .gate-row .btn, .lock-row .btn { border: none; cursor: pointer; font: inherit; }
+      .lock-row { margin-top: 12px; }
       .sf-note { color: var(--ink-soft); font-size: .88rem; margin: 12px 0 0; }
       .sf-err { color: var(--danger); font-weight: 600; margin: 8px 0 0; }
       .staff-empty {
@@ -460,12 +486,16 @@
       </div>
       <nav class="mainnav">
         <a href="#services" data-bn="সেবা" data-en="Services">সেবা</a>
+        <a href="#ambulance" data-bn="অ্যাম্বুলেন্স" data-en="Ambulance">অ্যাম্বুলেন্স</a>
+        <a href="#bloodbank" data-bn="ব্লাড ব্যাংক" data-en="Blood Bank">ব্লাড ব্যাংক</a>
         <a href="#prices" data-bn="পরীক্ষার তালিকা" data-en="Test List">পরীক্ষার তালিকা</a>
         <a href="#doctors" data-bn="ডাক্তার" data-en="Doctors">ডাক্তার</a>
         <a href="#serial" data-bn="সিরিয়াল ও অভিযোগ" data-en="Serial &amp; Complaints">সিরিয়াল ও অভিযোগ</a>
         <a href="#director" data-bn="ব্যবস্থাপনা পরিচালক" data-en="Managing Director">ব্যবস্থাপনা পরিচালক</a>
         <a href="#staff" data-bn="কর্মীবৃন্দ" data-en="Our Staff">কর্মীবৃন্দ</a>
         <a href="#advice" data-bn="স্বাস্থ্য পরামর্শ" data-en="Health Advice">স্বাস্থ্য পরামর্শ</a>
+        <a href="#h247" data-bn="জনতা ২৪/৭" data-en="Janata 24/7">জনতা ২৪/৭</a>
+        <a href="#govthosp" data-bn="সরকারি হাসপাতাল" data-en="Govt. Hospitals">সরকারি হাসপাতাল</a>
         <a href="#contact" data-bn="যোগাযোগ" data-en="Contact">যোগাযোগ</a>
       </nav>
     </header>
@@ -535,170 +565,378 @@
       </div>
     </section>
 
+    <!-- ================= AMBULANCE ================= -->
+    <section id="ambulance">
+      <div class="wrap">
+        <h2 class="sec" data-bn="🚑 অ্যাম্বুলেন্স" data-en="🚑 Ambulance">🚑 অ্যাম্বুলেন্স</h2>
+        <p class="sec-sub" data-bn="জরুরি প্রয়োজনে অ্যাম্বুলেন্সের জন্য আমাদের হেল্পলাইনে ফোন করুন।" data-en="For an ambulance in an emergency, call our helpline.">জরুরি প্রয়োজনে অ্যাম্বুলেন্সের জন্য আমাদের হেল্পলাইনে ফোন করুন।</p>
+        <div class="ccard">
+          <p data-bn="এখনো কোনো অ্যাম্বুলেন্স চালকের তথ্য যোগ করা হয়নি। জরুরি প্রয়োজনে হেল্পলাইনে ফোন করুন: 01952-548091" data-en="No ambulance driver information has been added yet. In an emergency, call the helpline: 01952-548091">এখনো কোনো অ্যাম্বুলেন্স চালকের তথ্য যোগ করা হয়নি। জরুরি প্রয়োজনে হেল্পলাইনে ফোন করুন: 01952-548091</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BLOOD BANK ================= -->
+    <section id="bloodbank">
+      <div class="wrap">
+        <h2 class="sec" data-bn="🩸 ব্লাড ব্যাংক" data-en="🩸 Blood Bank">🩸 ব্লাড ব্যাংক</h2>
+        <p class="sec-sub" data-bn="জরুরি রক্তের প্রয়োজনে আমাদের হেল্পলাইনে ফোন করুন — রক্তদাতা খুঁজে পেতে আমরা সহায়তা করবো।" data-en="For urgent blood needs, call our helpline — we will help you find a donor.">জরুরি রক্তের প্রয়োজনে আমাদের হেল্পলাইনে ফোন করুন — রক্তদাতা খুঁজে পেতে আমরা সহায়তা করবো।</p>
+        <div class="ccard">
+          <p data-bn="এখনো কোনো রক্তদাতার তথ্য যোগ করা হয়নি। রক্তের প্রয়োজনে হেল্পলাইনে ফোন করুন: 01952-548091" data-en="No blood donor information has been added yet. For blood needs, call the helpline: 01952-548091">এখনো কোনো রক্তদাতার তথ্য যোগ করা হয়নি। রক্তের প্রয়োজনে হেল্পলাইনে ফোন করুন: 01952-548091</p>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= PRICE LIST ================= -->
     <section id="prices">
       <div class="wrap">
         <h2 class="sec" data-bn="পরীক্ষার তালিকা" data-en="Test List">পরীক্ষার তালিকা</h2>
         <p class="sec-sub" data-bn="পরীক্ষার নাম লিখে খুঁজুন। কোনো পরীক্ষার দাম জানতে ফোন করুন: 01952-548091" data-en="Type a test name to search. To know the price of any test, call: 01952-548091">পরীক্ষার নাম লিখে খুঁজুন। কোনো পরীক্ষার দাম জানতে ফোন করুন: 01952-548091</p>
         <div class="searchbox">
-          <input type="search" id="testSearch" data-bnph="🔍 পরীক্ষার নাম লিখুন… যেমন: CBC, TSH, X-Ray" data-enph="🔍 Type a test name… e.g. CBC, TSH, X-Ray" placeholder="🔍 পরীক্ষার নাম লিখুন… যেমন: CBC, TSH, X-Ray" autocomplete="off" />
+          <input type="search" id="testSearch" data-bnph="🔍 পরীক্ষার নাম লিখুন… যেমন: CBC, সিবিসি, ডেঙ্গু, এক্স-রে, এমআরআই" data-enph="🔍 Type a test name… e.g. CBC, TSH, X-Ray, MRI, Dengue" placeholder="🔍 পরীক্ষার নাম লিখুন… যেমন: CBC, সিবিসি, ডেঙ্গু, এক্স-রে, এমআরআই" autocomplete="off" />
         </div>
         <div class="price-grid" id="priceGrid">
 
           <div class="pcat" data-cat>
             <h3 data-bn="আল্ট্রাসোনোগ্রাফি (Ultrasonography)" data-en="Ultrasonography">আল্ট্রাসোনোগ্রাফি (Ultrasonography)</h3>
             <table class="price">
-              <tr><td>Whole Abdomen</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>HBS</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>Pelvic Organs</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>KUB / PG Profile</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>Breast</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>Testis / Scrotum</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>Thyroid Gland</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>Echocardiogram</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-            </table>
+              <tr><td>Whole Abdomen <span class="tbn">(পুরো পেটের আল্ট্রাসনোগ্রাম)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>HBS <span class="tbn">(লিভার-পিত্তথলি)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Pelvic Organs <span class="tbn">(পেলভিক অঙ্গ)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>KUB / PG Profile <span class="tbn">(কিডনি-মূত্রথলি / প্রোস্টেট প্রোফাইল)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Breast <span class="tbn">(স্তন)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Testis / Scrotum <span class="tbn">(অণ্ডকোষ)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Thyroid Gland <span class="tbn">(থাইরয়েড গ্রন্থি)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Echocardiogram <span class="tbn">(ইকোকার্ডিওগ্রাম, হার্টের আল্ট্রাসনোগ্রাম)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+                          <tr><td>Upper Abdomen <span class="tbn">(পেটের উপরিভাগ)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Lower Abdomen <span class="tbn">(পেটের নিচের অংশ)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Pregnancy Profile <span class="tbn">(গর্ভকালীন প্রোফাইল)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Early Pregnancy <span class="tbn">(প্রারম্ভিক গর্ভাবস্থা)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Anomaly Scan <span class="tbn">(অ্যানোমালি স্ক্যান)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Biophysical Profile (BPP) <span class="tbn">(বায়োফিজিক্যাল প্রোফাইল)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>NT Scan <span class="tbn">(এনটি স্ক্যান)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>TVS (Transvaginal Sonography) <span class="tbn">(টিভিএস)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Folliculometry <span class="tbn">(ফলিকুলোমেট্রি)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Colour Doppler Study <span class="tbn">(কালার ডপলার)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Carotid Doppler <span class="tbn">(ক্যারোটিড ডপলার)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>USG of Neck <span class="tbn">(ঘাড়ের আল্ট্রাসনোগ্রাম)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>USG Guided FNAC <span class="tbn">(আল্ট্রাসনোগ্রাম গাইডেড এফএনএসি)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>4D Ultrasonogram <span class="tbn">(ফোর-ডি আল্ট্রাসনোগ্রাম)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+</table>
           </div>
 
           <div class="pcat c5" data-cat>
             <h3 data-bn="ইউরিন পরীক্ষা (Urine Examination)" data-en="Urine Examination">ইউরিন পরীক্ষা (Urine Examination)</h3>
             <table class="price">
-              <tr><td>Urine R/M/E</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>Urine C/S</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>Pregnancy Test</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>Ketone Bodies</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>24 Hrs Total Protein &amp; Volume</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-            </table>
+              <tr><td>Urine R/M/E <span class="tbn">(ইউরিন রুটিন পরীক্ষা)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Urine C/S <span class="tbn">(ইউরিন কালচার)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Pregnancy Test <span class="tbn">(গর্ভধারণ পরীক্ষা)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Ketone Bodies <span class="tbn">(কিটোন বডি)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>24 Hrs Total Protein &amp; Volume <span class="tbn">(২৪ ঘণ্টার ইউরিন প্রোটিন)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+                          <tr><td>Urine Microalbumin <span class="tbn">(ইউরিন মাইক্রোঅ্যালবুমিন)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Albumin Creatinine Ratio (ACR) <span class="tbn">(অ্যালবুমিন ক্রিয়েটিনিন অনুপাত)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Urine Sugar <span class="tbn">(ইউরিন সুগার)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Urine Albumin <span class="tbn">(ইউরিন অ্যালবুমিন)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Bence Jones Protein <span class="tbn">(বেন্স জোন্স প্রোটিন)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>24 Hrs Urine Calcium <span class="tbn">(২৪ ঘণ্টার ইউরিন ক্যালসিয়াম)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+</table>
           </div>
 
           <div class="pcat c2" data-cat>
             <h3 data-bn="স্টুল পরীক্ষা (Stool Examination)" data-en="Stool Examination">স্টুল পরীক্ষা (Stool Examination)</h3>
             <table class="price">
-              <tr><td>Stool R/M/E</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>Stool C/S</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>OBT</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>Reducing Substance</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-            </table>
+              <tr><td>Stool R/M/E <span class="tbn">(মলের রুটিন পরীক্ষা)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Stool C/S <span class="tbn">(মলের কালচার)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>OBT <span class="tbn">(মলে গোপন রক্ত পরীক্ষা)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Reducing Substance <span class="tbn">(রিডিউসিং সাবস্ট্যান্স)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+                          <tr><td>Hanging Drop for V. Cholerae <span class="tbn">(হ্যাংগিং ড্রপ, কলেরা)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Stool for Fat Globules <span class="tbn">(মলে ফ্যাট গ্লোবিউল)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Stool pH <span class="tbn">(মলের পিএইচ)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+</table>
           </div>
 
           <div class="pcat c3" data-cat>
             <h3 data-bn="ক্লিনিক্যাল হেমাটোলজি (Clinical Haematology)" data-en="Clinical Haematology">ক্লিনিক্যাল হেমাটোলজি (Clinical Haematology)</h3>
             <table class="price">
-              <tr><td>CBC</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>CP</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>HB% / TC / DC / ESR</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>MP</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>TC of RBC</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>BT / CT</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>Platelet Count</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>Blood Film Study with CBC</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>PBF Study</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>Prothrombin Time</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>MCV</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>PCV</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>Circulating E Count</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>Hb Electrophoresis</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-            </table>
+              <tr><td>CBC <span class="tbn">(সিবিসি, সম্পূর্ণ রক্ত পরীক্ষা)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>CP <span class="tbn">(সিপি)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>HB% / TC / DC / ESR <span class="tbn">(হিমোগ্লোবিন, টিসি, ডিসি, ইএসআর)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>MP <span class="tbn">(ম্যালেরিয়া পরজীবী)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>TC of RBC <span class="tbn">(লোহিত কণিকার মোট সংখ্যা)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>BT / CT <span class="tbn">(রক্তপাত ও জমাট বাঁধার সময়)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Platelet Count <span class="tbn">(প্লাটিলেট সংখ্যা)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Blood Film Study with CBC <span class="tbn">(ব্লাড ফিল্ম স্টাডি)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>PBF Study <span class="tbn">(পিবিএফ, পেরিফেরাল ব্লাড ফিল্ম)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Prothrombin Time <span class="tbn">(প্রোথ্রম্বিন টাইম)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>MCV <span class="tbn">(এমসিভি)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>PCV <span class="tbn">(পিসিভি)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Circulating E Count <span class="tbn">(ইওসিনোফিল সংখ্যা)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Hb Electrophoresis <span class="tbn">(হিমোগ্লোবিন ইলেক্ট্রোফোরেসিস)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+                          <tr><td>ESR (Westergren) <span class="tbn">(ইএসআর)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Reticulocyte Count <span class="tbn">(রেটিকুলোসাইট সংখ্যা)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>MCH <span class="tbn">(এমসিএইচ)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>MCHC <span class="tbn">(এমসিএইচসি)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>aPTT <span class="tbn">(এপিটিটি)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>D-Dimer <span class="tbn">(ডি-ডাইমার)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Fibrinogen <span class="tbn">(ফাইব্রিনোজেন)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Direct Coombs Test <span class="tbn">(ডাইরেক্ট কুম্বস টেস্ট)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Indirect Coombs Test <span class="tbn">(ইনডাইরেক্ট কুম্বস টেস্ট)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>G6PD <span class="tbn">(জি৬পিডি)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Osmotic Fragility Test <span class="tbn">(অসমোটিক ফ্র্যাজিলিটি টেস্ট)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Bone Marrow Examination <span class="tbn">(বোন ম্যারো পরীক্ষা)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>LE Cell <span class="tbn">(এলই সেল)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+</table>
           </div>
 
           <div class="pcat c7" data-cat>
             <h3 data-bn="ক্লিনিক্যাল বায়োকেমিস্ট্রি (Clinical Biochemistry)" data-en="Clinical Biochemistry">ক্লিনিক্যাল বায়োকেমিস্ট্রি (Clinical Biochemistry)</h3>
             <table class="price">
-              <tr><td>Sugar (One Sample)</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>Fasting Sugar</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>Random Sugar</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>2 Hrs ABF / Glucose with CUS</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>GTT with CUS</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>S. Bilirubin (Total)</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>SGOT</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>SGPT</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>S. Alk. Phosphatase</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>S. Acid Phosphatase</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>S. Amylase</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>S. CPK</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>S. LDL</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>S. Cholesterol (Total)</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>TG</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>S. HDL</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>Lipid Profile</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>S. Urea</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>S. Creatinine</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>S. Total Protein</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>S. Albumin</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>S. Uric Acid</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>S. Calcium</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>S. LFT</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>S. RFT</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-            </table>
+              <tr><td>Sugar (One Sample) <span class="tbn">(সুগার, একটি নমুনা)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Fasting Sugar <span class="tbn">(খালি পেটে সুগার)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Random Sugar <span class="tbn">(র‍্যান্ডম সুগার)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>2 Hrs ABF / Glucose with CUS <span class="tbn">(খাওয়ার ২ ঘণ্টা পর সুগার)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>GTT with CUS <span class="tbn">(জিটিটি, গ্লুকোজ টলারেন্স টেস্ট)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>S. Bilirubin (Total) <span class="tbn">(বিলিরুবিন, মোট)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>SGOT <span class="tbn">(এসজিওটি)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>SGPT <span class="tbn">(এসজিপিটি)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>S. Alk. Phosphatase <span class="tbn">(অ্যালকালাইন ফসফাটেজ)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>S. Acid Phosphatase <span class="tbn">(অ্যাসিড ফসফাটেজ)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>S. Amylase <span class="tbn">(অ্যামাইলেজ)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>S. CPK <span class="tbn">(সিপিকে)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>S. LDL <span class="tbn">(এলডিএল, খারাপ কোলেস্টেরল)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>S. Cholesterol (Total) <span class="tbn">(মোট কোলেস্টেরল)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>TG <span class="tbn">(ট্রাইগ্লিসারাইড)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>S. HDL <span class="tbn">(এইচডিএল, ভালো কোলেস্টেরল)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Lipid Profile <span class="tbn">(লিপিড প্রোফাইল)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>S. Urea <span class="tbn">(ইউরিয়া)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>S. Creatinine <span class="tbn">(ক্রিয়েটিনিন)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>S. Total Protein <span class="tbn">(মোট প্রোটিন)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>S. Albumin <span class="tbn">(অ্যালবুমিন)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>S. Uric Acid <span class="tbn">(ইউরিক অ্যাসিড)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>S. Calcium <span class="tbn">(ক্যালসিয়াম)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>S. LFT <span class="tbn">(লিভার ফাংশন টেস্ট)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>S. RFT <span class="tbn">(কিডনি ফাংশন টেস্ট)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+                          <tr><td>HbA1c <span class="tbn">(এইচবিএ১সি, তিন মাসের গড় সুগার)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>S. Electrolytes <span class="tbn">(ইলেক্ট্রোলাইটস)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>S. Sodium <span class="tbn">(সোডিয়াম)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>S. Potassium <span class="tbn">(পটাশিয়াম)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>S. Chloride <span class="tbn">(ক্লোরাইড)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>S. Bilirubin (Direct) <span class="tbn">(বিলিরুবিন, ডাইরেক্ট)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>S. LDH <span class="tbn">(এলডিএইচ)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>S. Lipase <span class="tbn">(লাইপেজ)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>S. CK-MB <span class="tbn">(সিকে-এমবি)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Troponin I <span class="tbn">(ট্রোপোনিন আই)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>S. Iron <span class="tbn">(আয়রন)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>TIBC <span class="tbn">(টিআইবিসি)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>S. Ferritin <span class="tbn">(ফেরিটিন)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>S. Magnesium <span class="tbn">(ম্যাগনেসিয়াম)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>S. Phosphorus <span class="tbn">(ফসফরাস)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Vitamin D (25-OH) <span class="tbn">(ভিটামিন ডি)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Vitamin B12 <span class="tbn">(ভিটামিন বি১২)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>S. Folate <span class="tbn">(ফোলেট)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+</table>
           </div>
 
           <div class="pcat c4" data-cat>
             <h3 data-bn="সিরোলজি ও ইমিউনোলজি (Serology &amp; Immunology)" data-en="Serology &amp; Immunology">সিরোলজি ও ইমিউনোলজি (Serology &amp; Immunology)</h3>
             <table class="price">
-              <tr><td>ASO Titre</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>RA Test</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>HBs Ag</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>HBs Ag (Confirmatory)</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>VDRL</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>TPHA</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>Blood Group</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>Widal Test</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>CRP</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>HIV</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-            </table>
+              <tr><td>ASO Titre <span class="tbn">(এএসও টাইটার)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>RA Test <span class="tbn">(আরএ টেস্ট, রিউমাটয়েড আর্থ্রাইটিস)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>HBs Ag <span class="tbn">(হেপাটাইটিস বি অ্যান্টিজেন)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>HBs Ag (Confirmatory) <span class="tbn">(হেপাটাইটিস বি, নিশ্চিতকরণ)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>VDRL <span class="tbn">(ভিডিআরএল, সিফিলিস)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>TPHA <span class="tbn">(টিপিএইচএ)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Blood Group <span class="tbn">(রক্তের গ্রুপ)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Widal Test <span class="tbn">(ওয়াইডাল টেস্ট, টাইফয়েড)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>CRP <span class="tbn">(সিআরপি)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>HIV <span class="tbn">(এইচআইভি, এইডস)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+                          <tr><td>Dengue NS1 Antigen <span class="tbn">(ডেঙ্গু এনএস১ অ্যান্টিজেন)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Dengue IgG &amp; IgM <span class="tbn">(ডেঙ্গু অ্যান্টিবডি)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Anti HCV <span class="tbn">(হেপাটাইটিস সি অ্যান্টিবডি)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>HBe Ag <span class="tbn">(হেপাটাইটিস বি-ই অ্যান্টিজেন)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Anti HBs <span class="tbn">(হেপাটাইটিস বি অ্যান্টিবডি)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>H. Pylori IgG <span class="tbn">(এইচ. পাইলোরি)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>ICT for Malaria (Pf/Pv) <span class="tbn">(ম্যালেরিয়া আইসিটি)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>ICT for Filaria <span class="tbn">(ফাইলেরিয়া আইসিটি)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>rK39 (Kala-azar) <span class="tbn">(কালাজ্বর পরীক্ষা)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>ANA <span class="tbn">(এএনএ)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Anti CCP <span class="tbn">(অ্যান্টি সিসিপি)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Total IgE <span class="tbn">(মোট আইজিই)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>TORCH Panel <span class="tbn">(টর্চ প্যানেল)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+</table>
           </div>
 
           <div class="pcat c6" data-cat>
             <h3 data-bn="ELISA মেথড (হরমোন ও টিউমার মার্কার)" data-en="ELISA Method (Hormone &amp; Tumor Marker)">ELISA মেথড (হরমোন ও টিউমার মার্কার)</h3>
             <table class="price">
-              <tr><td>T3</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>T4</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>TSH</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>LH</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>FSH</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>Oestrogen</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>Progesterone</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>Testosterone</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>Growth Hormone</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>Alpha Feto Protein</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>PSA</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-            </table>
+              <tr><td>T3 <span class="tbn">(টি৩)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>T4 <span class="tbn">(টি৪)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>TSH <span class="tbn">(টিএসএইচ)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>LH <span class="tbn">(এলএইচ)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>FSH <span class="tbn">(এফএসএইচ)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Oestrogen <span class="tbn">(ইস্ট্রোজেন)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Progesterone <span class="tbn">(প্রোজেস্টেরন)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Testosterone <span class="tbn">(টেস্টোস্টেরন)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Growth Hormone <span class="tbn">(গ্রোথ হরমোন)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Alpha Feto Protein <span class="tbn">(আলফা ফিটো প্রোটিন)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>PSA <span class="tbn">(পিএসএ, প্রোস্টেট)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+                          <tr><td>FT3 <span class="tbn">(এফটি৩)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>FT4 <span class="tbn">(এফটি৪)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Prolactin <span class="tbn">(প্রোল্যাক্টিন)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Beta hCG <span class="tbn">(বিটা এইচসিজি)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>AMH <span class="tbn">(এএমএইচ)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Cortisol <span class="tbn">(কর্টিসল)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Insulin (Fasting) <span class="tbn">(ইনসুলিন, খালি পেটে)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>PTH <span class="tbn">(প্যারাথাইরয়েড হরমোন)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>CEA <span class="tbn">(সিইএ)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>CA 125 <span class="tbn">(সিএ ১২৫)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>CA 19-9 <span class="tbn">(সিএ ১৯-৯)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>CA 15-3 <span class="tbn">(সিএ ১৫-৩)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Free PSA <span class="tbn">(ফ্রি পিএসএ)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>DHEA-S <span class="tbn">(ডিএইচইএ-এস)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+</table>
           </div>
 
           <div class="pcat c8" data-cat>
             <h3 data-bn="মাইক্রোবায়োলজি (Microbiology)" data-en="Microbiology">মাইক্রোবায়োলজি (Microbiology)</h3>
             <table class="price">
-              <tr><td>Throat Swab C/S</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>KLB</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>Sputum AFB</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>R/E</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>C/S</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>Tuberculin Test</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>Ear Swab C/S</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>Pus C/S</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-            </table>
+              <tr><td>Throat Swab C/S <span class="tbn">(গলার সোয়াব কালচার)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>KLB <span class="tbn">(কেএলবি)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Sputum AFB <span class="tbn">(কফে যক্ষ্মার জীবাণু)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>R/E <span class="tbn">(রুটিন পরীক্ষা)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>C/S <span class="tbn">(কালচার ও সেনসিটিভিটি)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Tuberculin Test <span class="tbn">(টিউবারকুলিন টেস্ট, ম্যান্টু)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Ear Swab C/S <span class="tbn">(কানের সোয়াব কালচার)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Pus C/S <span class="tbn">(পুঁজ কালচার)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+                          <tr><td>Blood C/S <span class="tbn">(ব্লাড কালচার)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Sputum C/S <span class="tbn">(কফ কালচার)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Sputum Gram Stain <span class="tbn">(কফের গ্রাম স্টেইন)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>CSF R/E <span class="tbn">(সিএসএফ রুটিন পরীক্ষা)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>CSF C/S <span class="tbn">(সিএসএফ কালচার)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Semen Analysis <span class="tbn">(বীর্য পরীক্ষা)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Wound Swab C/S <span class="tbn">(ক্ষতের সোয়াব কালচার)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Nasal Swab C/S <span class="tbn">(নাকের সোয়াব কালচার)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Skin Scraping for Fungus <span class="tbn">(চামড়ার ছত্রাক পরীক্ষা)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>GeneXpert (MTB) <span class="tbn">(জিনএক্সপার্ট, যক্ষ্মা)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Gram Stain <span class="tbn">(গ্রাম স্টেইন)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+</table>
           </div>
 
           <div class="pcat c4" data-cat>
             <h3 data-bn="এক্স-রে (X-Ray)" data-en="X-Ray">এক্স-রে (X-Ray)</h3>
             <table class="price">
-              <tr><td>Chest P-A View</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>Chest Oblique View</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>Barium Meal - S / D</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>Barium Swallow Oesophagus</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>Barium Enema Double Contrast</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>KUB</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>I.V.U</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>Skull B / V</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>Cervical Spine B / V</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>L / S Spine B / V</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>X-Ray Naso-Pharynx B / V</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>X-Ray Naso-Pharynx L / V</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>X-Ray Mastoid B / V</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>X-Ray Mastoid T / V</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-              <tr><td>X-Ray PNS OM View</td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
-            </table>
+              <tr><td>Chest P-A View <span class="tbn">(বুকের এক্স-রে, পি-এ ভিউ)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Chest Oblique View <span class="tbn">(বুকের এক্স-রে, তির্যক ভিউ)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Barium Meal - S / D <span class="tbn">(ব্যারিয়াম মিল)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Barium Swallow Oesophagus <span class="tbn">(ব্যারিয়াম সোয়ালো, খাদ্যনালী)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Barium Enema Double Contrast <span class="tbn">(ব্যারিয়াম এনিমা)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>KUB <span class="tbn">(কেইউবি, কিডনি-মূত্রথলির এক্স-রে)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>I.V.U <span class="tbn">(আইভিইউ)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Skull B / V <span class="tbn">(মাথার খুলি, দুই ভিউ)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Cervical Spine B / V <span class="tbn">(ঘাড়ের মেরুদণ্ড, দুই ভিউ)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>L / S Spine B / V <span class="tbn">(কোমরের মেরুদণ্ড, দুই ভিউ)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>X-Ray Naso-Pharynx B / V <span class="tbn">(ন্যাসোফ্যারিংস, দুই ভিউ)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>X-Ray Naso-Pharynx L / V <span class="tbn">(ন্যাসোফ্যারিংস, পার্শ্ব ভিউ)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>X-Ray Mastoid B / V <span class="tbn">(ম্যাস্টয়েড, দুই ভিউ)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>X-Ray Mastoid T / V <span class="tbn">(ম্যাস্টয়েড, টাউন ভিউ)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>X-Ray PNS OM View <span class="tbn">(সাইনাসের এক্স-রে, ওএম ভিউ)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+                          <tr><td>X-Ray Chest AP View <span class="tbn">(বুকের এক্স-রে, এপি ভিউ)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>X-Ray Pelvis AP View <span class="tbn">(পেলভিসের এক্স-রে)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>X-Ray Hip Joint AP View <span class="tbn">(নিতম্বের জয়েন্ট)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>X-Ray Knee Joint AP &amp; Lat View <span class="tbn">(হাঁটুর জয়েন্ট)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>X-Ray Shoulder Joint AP View <span class="tbn">(কাঁধের জয়েন্ট)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>X-Ray Ankle Joint AP &amp; Lat View <span class="tbn">(গোড়ালির জয়েন্ট)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>X-Ray Elbow Joint AP &amp; Lat View <span class="tbn">(কনুইয়ের জয়েন্ট)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>X-Ray Wrist Joint AP &amp; Lat View <span class="tbn">(কব্জির জয়েন্ট)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>X-Ray Hand AP &amp; Lat View <span class="tbn">(হাতের এক্স-রে)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>X-Ray Foot AP &amp; Lat View <span class="tbn">(পায়ের এক্স-রে)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>X-Ray Dorsal Spine B/V <span class="tbn">(পিঠের মেরুদণ্ড, দুই ভিউ)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>X-Ray Plain Abdomen (Erect) <span class="tbn">(পেটের এক্স-রে, দাঁড়িয়ে)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>X-Ray OPG (Dental) <span class="tbn">(দাঁতের প্যানোরামিক এক্স-রে)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>HSG (Hysterosalpingogram) <span class="tbn">(এইচএসজি, জরায়ু-টিউবের এক্স-রে)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>MCU (Micturating Cystourethrogram) <span class="tbn">(এমসিইউ)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>RGU (Retrograde Urethrogram) <span class="tbn">(আরজিইউ)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+</table>
           </div>
 
+          <div class="pcat c9" data-cat>
+            <h3 data-bn="হৃদরোগ পরীক্ষা (Cardiology Tests)" data-en="Cardiology Tests">হৃদরোগ পরীক্ষা (Cardiology Tests)</h3>
+            <table class="price">
+              <tr><td>ECG (12 Lead) <span class="tbn">(ইসিজি)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>ETT (Exercise Tolerance Test) <span class="tbn">(ইটিটি, ব্যায়াম সহনশীলতা পরীক্ষা)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Echocardiogram (Colour Doppler) <span class="tbn">(ইকোকার্ডিওগ্রাম, কালার ডপলার)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Holter Monitoring (24 Hours) <span class="tbn">(হল্টার মনিটরিং, ২৪ ঘণ্টা)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Ambulatory BP Monitoring <span class="tbn">(অ্যাম্বুলেটরি বিপি মনিটরিং)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+            </table>
+          </div>
+          <div class="pcat c10" data-cat>
+            <h3 data-bn="সিটি স্ক্যান (CT Scan)" data-en="CT Scan">সিটি স্ক্যান (CT Scan)</h3>
+            <table class="price">
+              <tr><td>CT Scan of Brain <span class="tbn">(মস্তিষ্কের সিটি স্ক্যান)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>CT Scan of PNS <span class="tbn">(সাইনাসের সিটি স্ক্যান)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>CT Scan of Chest <span class="tbn">(বুকের সিটি স্ক্যান)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>HRCT of Chest <span class="tbn">(এইচআরসিটি, বুক)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>CT Scan of Whole Abdomen <span class="tbn">(পুরো পেটের সিটি স্ক্যান)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>CT Scan of KUB <span class="tbn">(কিডনি-মূত্রথলির সিটি স্ক্যান)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>CT Scan of Cervical Spine <span class="tbn">(ঘাড়ের মেরুদণ্ডের সিটি স্ক্যান)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>CT Scan of Lumbar Spine <span class="tbn">(কোমরের মেরুদণ্ডের সিটি স্ক্যান)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>CT Angiogram <span class="tbn">(সিটি অ্যানজিওগ্রাম)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>CT Scan of Pelvis <span class="tbn">(পেলভিসের সিটি স্ক্যান)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+            </table>
+          </div>
+          <div class="pcat c11" data-cat>
+            <h3 data-bn="এমআরআই (MRI)" data-en="MRI">এমআরআই (MRI)</h3>
+            <table class="price">
+              <tr><td>MRI of Brain <span class="tbn">(মস্তিষ্কের এমআরআই)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>MRI of Cervical Spine <span class="tbn">(ঘাড়ের মেরুদণ্ডের এমআরআই)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>MRI of Lumbar Spine <span class="tbn">(কোমরের মেরুদণ্ডের এমআরআই)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>MRI of Knee Joint <span class="tbn">(হাঁটুর এমআরআই)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>MRI of Shoulder Joint <span class="tbn">(কাঁধের এমআরআই)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>MRI of Whole Abdomen <span class="tbn">(পুরো পেটের এমআরআই)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>MRI of Pelvis <span class="tbn">(পেলভিসের এমআরআই)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>MRCP <span class="tbn">(এমআরসিপি)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>MRA <span class="tbn">(এমআরএ, রক্তনালীর এমআরআই)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>MRI of Hip Joint <span class="tbn">(নিতম্বের এমআরআই)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+            </table>
+          </div>
+          <div class="pcat c12" data-cat>
+            <h3 data-bn="এন্ডোস্কপি ও কোলোনোস্কপি (Endoscopy &amp; Colonoscopy)" data-en="Endoscopy &amp; Colonoscopy">এন্ডোস্কপি ও কোলোনোস্কপি (Endoscopy &amp; Colonoscopy)</h3>
+            <table class="price">
+              <tr><td>Endoscopy of Upper GI Tract <span class="tbn">(পাকস্থলীর এন্ডোস্কপি)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Colonoscopy <span class="tbn">(কোলোনোস্কপি)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Sigmoidoscopy <span class="tbn">(সিগময়েডোস্কপি)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Proctoscopy <span class="tbn">(প্রক্টোস্কপি)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Bronchoscopy <span class="tbn">(ব্রঙ্কোস্কপি)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>ERCP <span class="tbn">(ইআরসিপি)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Laryngoscopy <span class="tbn">(ল্যারিঙ্গোস্কপি)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+            </table>
+          </div>
+          <div class="pcat c13" data-cat>
+            <h3 data-bn="হিস্টোপ্যাথলজি ও সাইটোলজি (Histopathology &amp; Cytology)" data-en="Histopathology &amp; Cytology">হিস্টোপ্যাথলজি ও সাইটোলজি (Histopathology &amp; Cytology)</h3>
+            <table class="price">
+              <tr><td>FNAC <span class="tbn">(এফএনএসি)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Pap Smear <span class="tbn">(প্যাপ স্মিয়ার)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Histopathology (Small Biopsy) <span class="tbn">(হিস্টোপ্যাথলজি, ছোট বায়োপসি)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Histopathology (Large Biopsy) <span class="tbn">(হিস্টোপ্যাথলজি, বড় বায়োপসি)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Cytology (Fluid) <span class="tbn">(সাইটোলজি, তরল)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Sputum Cytology <span class="tbn">(কফের সাইটোলজি)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+            </table>
+          </div>
+          <div class="pcat c14" data-cat>
+            <h3 data-bn="বিশেষ পরীক্ষা (Special Tests)" data-en="Special Tests">বিশেষ পরীক্ষা (Special Tests)</h3>
+            <table class="price">
+              <tr><td>EEG <span class="tbn">(ইইজি, মস্তিষ্কের তরঙ্গ পরীক্ষা)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>EMG <span class="tbn">(ইএমজি, পেশীর পরীক্ষা)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>NCV <span class="tbn">(এনসিভি, স্নায়ুর পরীক্ষা)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Spirometry (PFT) <span class="tbn">(স্পাইরোমেট্রি, ফুসফুসের কার্যক্ষমতা)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Mammography <span class="tbn">(ম্যামোগ্রাফি, স্তনের এক্স-রে)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>DEXA Scan (Bone Densitometry) <span class="tbn">(ডেক্সা স্ক্যান, হাড়ের ঘনত্ব)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Audiometry <span class="tbn">(অডিওমেট্রি, শ্রবণ পরীক্ষা)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Uroflowmetry <span class="tbn">(ইউরোফ্লোমেট্রি)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Colposcopy <span class="tbn">(কলপোস্কপি)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+              <tr><td>Visual Field Test (Perimetry) <span class="tbn">(দৃষ্টিক্ষেত্র পরীক্ষা)</span></td><td class="call-cell"><a href="tel:+8801952548091" data-bn="📞 দাম জানতে ফোন করুন" data-en="📞 Call for price">📞 দাম জানতে ফোন করুন</a></td></tr>
+            </table>
+          </div>
         </div>
         <div class="noresult" id="noResult" data-bn="এই নামে কোনো পরীক্ষা পাওয়া যায়নি। বানান ঠিক করে আবার খুঁজুন, অথবা ফোন করুন: 01952-548091" data-en="No test found with this name. Check the spelling and search again, or call: 01952-548091">এই নামে কোনো পরীক্ষা পাওয়া যায়নি। বানান ঠিক করে আবার খুঁজুন, অথবা ফোন করুন: 01952-548091</div>
         <div class="price-note"><span data-bn="কোনো পরীক্ষার দাম জানতে ফোন করুন:" data-en="To know the price of any test, call:">কোনো পরীক্ষার দাম জানতে ফোন করুন:</span> <a href="tel:+8801952548091">01952-548091</a> / <a href="tel:+8801315472709">01315-472709</a></div>
@@ -826,12 +1064,12 @@
     <section id="serial">
       <div class="wrap">
         <h2 class="sec" data-bn="সরাসরি সিরিয়াল ও অভিযোগ" data-en="Book a Serial &amp; Complaints">সরাসরি সিরিয়াল ও অভিযোগ</h2>
-        <p class="sec-sub" data-bn="এখান থেকে সরাসরি ডাক্তারের সিরিয়ালের ফর্ম পূরণ করুন অথবা অভিযোগ লিখুন। ফর্মের তথ্য এই ফোন/কম্পিউটারে সংরক্ষণ করে রাখতে পারবেন, আর সেন্টারের সাথে কথা বলতে WhatsApp বোতামে চাপ দিলে সেন্টারের WhatsApp চ্যাট খুলবে।" data-en="Fill in the doctor serial form or write a complaint right here. You can save the form details on this phone/computer, and the WhatsApp button opens a chat with the center.">এখান থেকে সরাসরি ডাক্তারের সিরিয়ালের ফর্ম পূরণ করুন অথবা অভিযোগ লিখুন। ফর্মের তথ্য এই ফোন/কম্পিউটারে সংরক্ষণ করে রাখতে পারবেন, আর সেন্টারের সাথে কথা বলতে WhatsApp বোতামে চাপ দিলে সেন্টারের WhatsApp চ্যাট খুলবে।</p>
+        <p class="sec-sub" data-bn="এখান থেকে অনলাইনে ডাক্তারের সিরিয়াল নিন — সিরিয়ালটি সরাসরি সেন্টারে পৌঁছে যাবে এবং আপনার সিরিয়াল নম্বর এখানেই দেখতে পাবেন। অভিযোগ থাকলে পাশের ফর্মে লিখুন। চাইলে ফোন বা WhatsApp-এও যোগাযোগ করতে পারবেন।" data-en="Book a doctor serial online here — your serial goes straight to the center and you will see your serial number right here. Write complaints in the form beside it. You can also reach us by phone or WhatsApp.">এখান থেকে অনলাইনে ডাক্তারের সিরিয়াল নিন — সিরিয়ালটি সরাসরি সেন্টারে পৌঁছে যাবে এবং আপনার সিরিয়াল নম্বর এখানেই দেখতে পাবেন। অভিযোগ থাকলে পাশের ফর্মে লিখুন। চাইলে ফোন বা WhatsApp-এও যোগাযোগ করতে পারবেন।</p>
         <div class="bk-grid">
 
           <form class="bk-form" id="serialForm" novalidate>
             <h3 data-bn="📅 ডাক্তারের সিরিয়াল নিন" data-en="📅 Book a Doctor Serial">📅 ডাক্তারের সিরিয়াল নিন</h3>
-            <p class="bk-sub" data-bn="তথ্যগুলো লিখে এই ডিভাইসে সংরক্ষণ করুন, অথবা WhatsApp বোতামে চাপ দিয়ে সেন্টারের সাথে সরাসরি চ্যাট করুন।" data-en="Fill in the details and save them on this device, or tap the WhatsApp button to chat with the center directly.">তথ্যগুলো লিখে এই ডিভাইসে সংরক্ষণ করুন, অথবা WhatsApp বোতামে চাপ দিয়ে সেন্টারের সাথে সরাসরি চ্যাট করুন।</p>
+            <p class="bk-sub" data-bn="তথ্যগুলো লিখে ‘অনলাইনে সিরিয়াল নিন’ বোতামে চাপ দিন — সিরিয়ালটি সরাসরি সেন্টারে পৌঁছে যাবে, আর সাথে সাথে আপনার সিরিয়াল নম্বর এখানেই দেখতে পাবেন।" data-en="Fill in the details and tap 'Book Serial Online' — your serial goes straight to the center and you will see your serial number right here.">তথ্যগুলো লিখে ‘অনলাইনে সিরিয়াল নিন’ বোতামে চাপ দিন — সিরিয়ালটি সরাসরি সেন্টারে পৌঁছে যাবে, আর সাথে সাথে আপনার সিরিয়াল নম্বর এখানেই দেখতে পাবেন।</p>
             <label>
               <span data-bn="রোগীর নাম *" data-en="Patient Name *">রোগীর নাম *</span>
               <input type="text" id="bkName" data-bnph="রোগীর পুরো নাম লিখুন" data-enph="Enter the patient's full name" placeholder="রোগীর পুরো নাম লিখুন" autocomplete="name" />
@@ -841,21 +1079,24 @@
               <input type="tel" id="bkPhone" data-bnph="যেমন: 01XXXXXXXXX" data-enph="e.g. 01XXXXXXXXX" placeholder="যেমন: 01XXXXXXXXX" autocomplete="tel" />
             </label>
             <label>
+              <span data-bn="রোগীর বয়স (ঐচ্ছিক)" data-en="Patient Age (optional)">রোগীর বয়স (ঐচ্ছিক)</span>
+              <input type="number" id="bkAge" min="0" max="120" data-bnph="যেমন: 35" data-enph="e.g. 35" placeholder="যেমন: 35" />
+            </label>
+            <label>
               <span data-bn="ডাক্তার বেছে নিন *" data-en="Select a Doctor *">ডাক্তার বেছে নিন *</span>
               <select id="bkDoctor">
                 <option value="" data-bn="— ডাক্তার বেছে নিন —" data-en="— Select a doctor —">— ডাক্তার বেছে নিন —</option>
-                <option value="ডাঃ দেবযানী বিশ্বাস (গাইনি, প্রসূতি ও বন্ধ্যাত্ব) — শুক্রবার" data-en="Dr. Debyani Biswas (Gynae, Obstetrics &amp; Infertility) — Friday" data-bn="ডাঃ দেবযানী বিশ্বাস (গাইনি, প্রসূতি ও বন্ধ্যাত্ব) — শুক্রবার">ডাঃ দেবযানী বিশ্বাস (গাইনি, প্রসূতি ও বন্ধ্যাত্ব) — শুক্রবার</option>
-                <option value="ডাঃ সুব্রত কুমার বিশ্বাস (মেডিসিন, ডায়াবেটিস ও গ্যাস্ট্রো) — সোমবার" data-en="Dr. Subrata Kumar Biswas (Medicine, Diabetes &amp; Gastro) — Monday" data-bn="ডাঃ সুব্রত কুমার বিশ্বাস (মেডিসিন, ডায়াবেটিস ও গ্যাস্ট্রো) — সোমবার">ডাঃ সুব্রত কুমার বিশ্বাস (মেডিসিন, ডায়াবেটিস ও গ্যাস্ট্রো) — সোমবার</option>
-                <option value="ডাঃ বাঁধন কুমার সাহা (চর্ম-যৌন, অ্যালার্জি ও মেডিসিন) — সোমবার" data-en="Dr. Badhon Kumar Saha (Skin &amp; Sexual, Allergy &amp; Medicine) — Monday" data-bn="ডাঃ বাঁধন কুমার সাহা (চর্ম-যৌন, অ্যালার্জি ও মেডিসিন) — সোমবার">ডাঃ বাঁধন কুমার সাহা (চর্ম-যৌন, অ্যালার্জি ও মেডিসিন) — সোমবার</option>
-                <option value="ডাঃ রাজ্জু আহমেদ (মেডিসিন ও নিউরো) — শুক্রবার" data-en="Dr. Razzu Ahmed (Medicine &amp; Neuro) — Friday" data-bn="ডাঃ রাজ্জু আহমেদ (মেডিসিন ও নিউরো) — শুক্রবার">ডাঃ রাজ্জু আহমেদ (মেডিসিন ও নিউরো) — শুক্রবার</option>
-                <option value="ডাঃ মোঃ নিশাত রায়হান (হৃদরোগ ও মেডিসিন) — শুক্রবার" data-en="Dr. Md. Nishat Raihan (Cardiology &amp; Medicine) — Friday" data-bn="ডাঃ মোঃ নিশাত রায়হান (হৃদরোগ ও মেডিসিন) — শুক্রবার">ডাঃ মোঃ নিশাত রায়হান (হৃদরোগ ও মেডিসিন) — শুক্রবার</option>
-                <option value="ডাঃ মোঃ তরিকুল ইসলাম (চর্ম, যৌন ও অ্যালার্জি) — শুক্রবার" data-en="Dr. Md. Torikul Islam (Skin, Sexual &amp; Allergy) — Friday" data-bn="ডাঃ মোঃ তরিকুল ইসলাম (চর্ম, যৌন ও অ্যালার্জি) — শুক্রবার">ডাঃ মোঃ তরিকুল ইসলাম (চর্ম, যৌন ও অ্যালার্জি) — শুক্রবার</option>
-                <option value="ডাঃ রাজিয়া সুলতানা (মেডিসিন, গাইনি ও প্রসূতি) — প্রতিদিন" data-en="Dr. Razia Sultana (Medicine, Gynae &amp; Obstetrics) — Daily" data-bn="ডাঃ রাজিয়া সুলতানা (মেডিসিন, গাইনি ও প্রসূতি) — প্রতিদিন">ডাঃ রাজিয়া সুলতানা (মেডিসিন, গাইনি ও প্রসূতি) — প্রতিদিন</option>
-                <option value="ডাঃ আব্দুল্লাহ আল মামুন (নবজাতক, শিশু ও কিশোর) — প্রতিদিন" data-en="Dr. Abdullah Al Mamun (Neonatal, Child &amp; Adolescent) — Daily" data-bn="ডাঃ আব্দুল্লাহ আল মামুন (নবজাতক, শিশু ও কিশোর) — প্রতিদিন">ডাঃ আব্দুল্লাহ আল মামুন (নবজাতক, শিশু ও কিশোর) — প্রতিদিন</option>
-                <option value="ডাঃ মোঃ নাসিম রেজা (মেডিসিন ও নিউরোমেডিসিন) — শুক্রবার" data-en="Dr. Md. Nasim Reza (Medicine &amp; Neuromedicine) — Friday" data-bn="ডাঃ মোঃ নাসিম রেজা (মেডিসিন ও নিউরোমেডিসিন) — শুক্রবার">ডাঃ মোঃ নাসিম রেজা (মেডিসিন ও নিউরোমেডিসিন) — শুক্রবার</option>
-                <option value="ডাঃ মোঃ রাফসানজানী (মেডিসিন, নিউরো, বক্ষ, শিশু, চর্ম) — শনিবার–বৃহস্পতিবার" data-en="Dr. Md. Rafsanjani (Medicine, Neuro, Chest, Child, Skin) — Sat–Thu" data-bn="ডাঃ মোঃ রাফসানজানী (মেডিসিন, নিউরো, বক্ষ, শিশু, চর্ম) — শনিবার–বৃহস্পতিবার">ডাঃ মোঃ রাফসানজানী (মেডিসিন, নিউরো, বক্ষ, শিশু, চর্ম) — শনিবার–বৃহস্পতিবার</option>
-                <option value="ডা. মোঃ মামুন পারভেজ (মেডিসিন, নিউরোমেডিসিন ও ডায়াবেটিস) — শুক্রবার" data-en="Dr. Md. Mamun Parvez (Medicine, Neuromedicine &amp; Diabetes) — Friday" data-bn="ডা. মোঃ মামুন পারভেজ (মেডিসিন, নিউরোমেডিসিন ও ডায়াবেটিস) — শুক্রবার">ডা. মোঃ মামুন পারভেজ (মেডিসিন, নিউরোমেডিসিন ও ডায়াবেটিস) — শুক্রবার</option>
-                <option value="এখনো ঠিক করিনি / অন্যান্য" data-en="Not decided yet / Other" data-bn="এখনো ঠিক করিনি / অন্যান্য">এখনো ঠিক করিনি / অন্যান্য</option>
+                <option value="ডাঃ দেবযানী বিশ্বাস" data-en="Dr. Debyani Biswas (Gynae, Obstetrics &amp; Infertility) — Every Friday, 10 AM – 4 PM" data-bn="ডাঃ দেবযানী বিশ্বাস (গাইনি, প্রসূতি ও বন্ধ্যাত্ব) — প্রতি শুক্রবার, সকাল ১০টা – বিকাল ৪টা">ডাঃ দেবযানী বিশ্বাস (গাইনি, প্রসূতি ও বন্ধ্যাত্ব) — প্রতি শুক্রবার, সকাল ১০টা – বিকাল ৪টা</option>
+                <option value="ডাঃ সুব্রত কুমার বিশ্বাস" data-en="Dr. Subrata Kumar Biswas (Medicine, Diabetes &amp; Gastro) — Every Monday, 2 PM – 8 PM" data-bn="ডাঃ সুব্রত কুমার বিশ্বাস (মেডিসিন, ডায়াবেটিস ও গ্যাস্ট্রো) — প্রতি সোমবার, দুপুর ২টা – রাত ৮টা">ডাঃ সুব্রত কুমার বিশ্বাস (মেডিসিন, ডায়াবেটিস ও গ্যাস্ট্রো) — প্রতি সোমবার, দুপুর ২টা – রাত ৮টা</option>
+                <option value="ডাঃ বাঁধন কুমার সাহা" data-en="Dr. Badhon Kumar Saha (Allergy, Skin-Sexual &amp; Medicine) — Every Monday, 10 AM – 4 PM" data-bn="ডাঃ বাঁধন কুমার সাহা (অ্যালার্জি, চর্ম-যৌন ও মেডিসিন) — প্রতি সোমবার, সকাল ১০টা – বিকাল ৪টা">ডাঃ বাঁধন কুমার সাহা (অ্যালার্জি, চর্ম-যৌন ও মেডিসিন) — প্রতি সোমবার, সকাল ১০টা – বিকাল ৪টা</option>
+                <option value="ডাঃ রাজ্জু আহমেদ" data-en="Dr. Razzu Ahmed (Medicine &amp; Neuromedicine) — Every Friday, 9 AM – 4 PM" data-bn="ডাঃ রাজ্জু আহমেদ (মেডিসিন ও নিউরোমেডিসিন) — প্রতি শুক্রবার, সকাল ৯টা – বিকাল ৪টা">ডাঃ রাজ্জু আহমেদ (মেডিসিন ও নিউরোমেডিসিন) — প্রতি শুক্রবার, সকাল ৯টা – বিকাল ৪টা</option>
+                <option value="ডাঃ মোঃ নিশাত রায়হান" data-en="Dr. Md. Nishat Raihan (Cardiology &amp; Medicine) — Every Friday, 10 AM – 4 PM" data-bn="ডাঃ মোঃ নিশাত রায়হান (হৃদরোগ ও মেডিসিন) — প্রতি শুক্রবার, সকাল ১০টা – বিকাল ৪টা">ডাঃ মোঃ নিশাত রায়হান (হৃদরোগ ও মেডিসিন) — প্রতি শুক্রবার, সকাল ১০টা – বিকাল ৪টা</option>
+                <option value="ডাঃ মোঃ তরিকুল ইসলাম" data-en="Dr. Md. Torikul Islam (Skin, Sexual &amp; Allergy) — Every Friday, 9 AM – 4 PM" data-bn="ডাঃ মোঃ তরিকুল ইসলাম (চর্ম, যৌন ও অ্যালার্জি) — প্রতি শুক্রবার, সকাল ৯টা – বিকাল ৪টা">ডাঃ মোঃ তরিকুল ইসলাম (চর্ম, যৌন ও অ্যালার্জি) — প্রতি শুক্রবার, সকাল ৯টা – বিকাল ৪টা</option>
+                <option value="ডাঃ রাজিয়া সুলতানা" data-en="Dr. Razia Sultana (Medicine, Gynae &amp; Obstetrics) — Daily, 9 AM – 5 PM" data-bn="ডাঃ রাজিয়া সুলতানা (মেডিসিন, গাইনি ও প্রসূতি) — প্রতিদিন, সকাল ৯টা – বিকাল ৫টা">ডাঃ রাজিয়া সুলতানা (মেডিসিন, গাইনি ও প্রসূতি) — প্রতিদিন, সকাল ৯টা – বিকাল ৫টা</option>
+                <option value="ডাঃ আব্দুল্লাহ আল মামুন" data-en="Dr. Abdullah Al Mamun (Neonatal, Child &amp; Adolescent) — Daily, 2 PM – 8 PM" data-bn="ডাঃ আব্দুল্লাহ আল মামুন (নবজাতক, শিশু ও কিশোর) — প্রতিদিন, দুপুর ২টা – রাত ৮টা">ডাঃ আব্দুল্লাহ আল মামুন (নবজাতক, শিশু ও কিশোর) — প্রতিদিন, দুপুর ২টা – রাত ৮টা</option>
+                <option value="ডাঃ মোঃ নাসিম রেজা" data-en="Dr. Md. Nasim Reza (Medicine &amp; Neuromedicine) — Every Friday, 9 AM – 4 PM" data-bn="ডাঃ মোঃ নাসিম রেজা (মেডিসিন ও নিউরোমেডিসিন) — প্রতি শুক্রবার, সকাল ৯টা – বিকাল ৪টা">ডাঃ মোঃ নাসিম রেজা (মেডিসিন ও নিউরোমেডিসিন) — প্রতি শুক্রবার, সকাল ৯টা – বিকাল ৪টা</option>
+                <option value="ডাঃ মোঃ রাফসানজানী" data-en="Dr. Md. Rafsanjani (Medicine, Neuro, Chest, Child, Skin) — Sat–Thu, 2 PM – 7 PM" data-bn="ডাঃ মোঃ রাফসানজানী (মেডিসিন, নিউরো, বক্ষ, শিশু, চর্ম) — শনিবার–বৃহস্পতিবার, দুপুর ২টা – সন্ধ্যা ৭টা">ডাঃ মোঃ রাফসানজানী (মেডিসিন, নিউরো, বক্ষ, শিশু, চর্ম) — শনিবার–বৃহস্পতিবার, দুপুর ২টা – সন্ধ্যা ৭টা</option>
+                <option value="ডা. মোঃ মামুন পারভেজ" data-en="Dr. Md. Mamun Parvez (Medicine, Neuromedicine &amp; Diabetes) — Every Friday, 10:30 AM – 4 PM" data-bn="ডা. মোঃ মামুন পারভেজ (মেডিসিন, নিউরোমেডিসিন ও ডায়াবেটিস) — প্রতি শুক্রবার, সকাল ১০:৩০ – বিকাল ৪টা">ডা. মোঃ মামুন পারভেজ (মেডিসিন, নিউরোমেডিসিন ও ডায়াবেটিস) — প্রতি শুক্রবার, সকাল ১০:৩০ – বিকাল ৪টা</option>
               </select>
             </label>
             <label>
@@ -867,8 +1108,9 @@
               <textarea id="bkNote" data-bnph="সংক্ষেপে সমস্যাটা লিখুন (যদি চান)" data-enph="Briefly describe the problem (optional)" placeholder="সংক্ষেপে সমস্যাটা লিখুন (যদি চান)"></textarea>
             </label>
             <div class="bk-actions">
+              <button type="button" class="btn btn-call" id="bkSubmitBtn" data-bn="✅ অনলাইনে সিরিয়াল নিন" data-en="✅ Book Serial Online">✅ অনলাইনে সিরিয়াল নিন</button>
+              <a class="btn-save" href="tel:+8801952548091" data-bn="📞 ফোন করুন" data-en="📞 Call">📞 ফোন করুন</a>
               <a class="btn btn-wa" href="https://wa.me/8801952548091" target="_blank" rel="noopener" data-bn="💬 WhatsApp-এ সেন্টারে চ্যাট করুন" data-en="💬 Chat with the Center on WhatsApp">💬 WhatsApp-এ সেন্টারে চ্যাট করুন</a>
-              <button type="button" class="btn-save" id="bkSaveBtn" data-bn="💾 এই ডিভাইসে সংরক্ষণ করুন" data-en="💾 Save on This Device">💾 এই ডিভাইসে সংরক্ষণ করুন</button>
             </div>
             <p class="bk-err" id="bkErr" hidden></p>
             <p class="bk-ok" id="bkOk" hidden></p>
@@ -913,7 +1155,7 @@
 
         <div class="inbox" id="inbox">
           <h3 data-bn="📥 এই ডিভাইসে সংরক্ষিত সিরিয়াল ও অভিযোগ" data-en="📥 Serials &amp; Complaints Saved on This Device">📥 এই ডিভাইসে সংরক্ষিত সিরিয়াল ও অভিযোগ</h3>
-          <p class="inbox-note" data-bn="‘এই ডিভাইসে সংরক্ষণ করুন’ দিয়ে রাখা সিরিয়াল ও অভিযোগ শুধু এই ফোন/কম্পিউটারের এই তালিকাতেই থাকে — অন্য ফোনে বা সেন্টারের ডিভাইসে দেখা যাবে না। সেন্টারের সাথে কথা বলতে WhatsApp বোতামে চাপ দিন — সেন্টারের WhatsApp নম্বরে (০১৯৫২-৫৪৮০৯১) চ্যাট খুলবে, সেখান থেকে নিজে লিখে পাঠাতে পারবেন।" data-en="Serials and complaints kept with 'Save on This Device' stay only in this list on this phone/computer — they cannot be seen on another phone or on the center's device. To talk to the center, tap the WhatsApp button — a chat opens on the center's WhatsApp number (01952-548091) where you can write and send your message yourself.">‘এই ডিভাইসে সংরক্ষণ করুন’ দিয়ে রাখা সিরিয়াল ও অভিযোগ শুধু এই ফোন/কম্পিউটারের এই তালিকাতেই থাকে — অন্য ফোনে বা সেন্টারের ডিভাইসে দেখা যাবে না। সেন্টারের সাথে কথা বলতে WhatsApp বোতামে চাপ দিন — সেন্টারের WhatsApp নম্বরে (০১৯৫২-৫৪৮০৯১) চ্যাট খুলবে, সেখান থেকে নিজে লিখে পাঠাতে পারবেন।</p>
+          <p class="inbox-note" data-bn="অনলাইনে নেওয়া সিরিয়াল সরাসরি সেন্টারে পৌঁছে যায় — সেগুলো এখানে দেখা যাবে না; আপনার সিরিয়াল নম্বর শুধু জমা দেওয়ার সময়ের কনফার্মেশনে থাকে। নিচের তালিকায় শুধু এই ফোন/কম্পিউটারে সংরক্ষণ করা অভিযোগ (ও আগের সংরক্ষিত সিরিয়াল) থাকে — এগুলো শুধু এই ডিভাইসেই থাকে, অন্য কারো তথ্য কখনো এখানে দেখা যায় না।" data-en="Serials booked online go straight to the center — they are not shown here; your serial number appears only in the confirmation when you book. The list below holds only complaints saved on this phone/computer (and any serials saved earlier) — they stay on this device only, and no one else's information is ever shown here.">অনলাইনে নেওয়া সিরিয়াল সরাসরি সেন্টারে পৌঁছে যায় — সেগুলো এখানে দেখা যাবে না; আপনার সিরিয়াল নম্বর শুধু জমা দেওয়ার সময়ের কনফার্মেশনে থাকে। নিচের তালিকায় শুধু এই ফোন/কম্পিউটারে সংরক্ষণ করা অভিযোগ (ও আগের সংরক্ষিত সিরিয়াল) থাকে — এগুলো শুধু এই ডিভাইসেই থাকে, অন্য কারো তথ্য কখনো এখানে দেখা যায় না।</p>
           <h4 id="inboxSerialTitle">সিরিয়াল</h4>
           <div class="sub-list" id="serialList"></div>
           <div class="sub-empty" id="serialEmpty" data-bn="এখনো এখানে কোনো সিরিয়াল সংরক্ষণ করা হয়নি।" data-en="No serial saved here yet.">এখনো এখানে কোনো সিরিয়াল সংরক্ষণ করা হয়নি।</div>
@@ -965,10 +1207,20 @@
         </div>
         <div class="staff-empty" id="staffEmpty">
           <span class="ic">👥</span>
-          <span data-bn="এখনো কোনো স্টাফ যোগ করা হয়নি। নিচের ফর্মে ছবি, নাম, বয়স ও পদবি দিয়ে নিজেই যোগ করুন — যোগ করা স্টাফ এই ফোন/কম্পিউটারেই সংরক্ষিত থাকবে, পেজ বন্ধ করে আবার খুললেও দেখা যাবে।" data-en="No staff added yet. Add them yourself with the form below — photo, name, age and designation. Added staff are saved on this phone/computer and stay visible even after you close and reopen the page.">এখনো কোনো স্টাফ যোগ করা হয়নি। নিচের ফর্মে ছবি, নাম, বয়স ও পদবি দিয়ে নিজেই যোগ করুন — যোগ করা স্টাফ এই ফোন/কম্পিউটারেই সংরক্ষিত থাকবে, পেজ বন্ধ করে আবার খুললেও দেখা যাবে।</span>
+          <span data-bn="এখনো কোনো স্টাফ যোগ করা হয়নি। স্টাফের তালিকা শুধু অ্যাডমিন যোগ করতে পারবেন — নিচে অ্যাডমিন পিন দিয়ে আনলক করে যোগ করুন।" data-en="No staff added yet. Only the admin can add staff — unlock with the admin PIN below to add.">এখনো কোনো স্টাফ যোগ করা হয়নি। স্টাফের তালিকা শুধু অ্যাডমিন যোগ করতে পারবেন — নিচে অ্যাডমিন পিন দিয়ে আনলক করে যোগ করুন।</span>
         </div>
 
-        <form class="staff-form" id="staffForm">
+        <div class="admin-gate" id="staffGate">
+          <h3 data-bn="🔒 অ্যাডমিন" data-en="🔒 Admin">🔒 অ্যাডমিন</h3>
+          <p data-bn="কর্মীদের তালিকা সবাই দেখতে পারবে, কিন্তু স্টাফ যোগ করা বা মোছা শুধু অ্যাডমিনের কাজ। অ্যাডমিন পিন দিয়ে আনলক করুন।" data-en="Everyone can see the staff list, but only the admin can add or remove staff. Unlock with the admin PIN.">কর্মীদের তালিকা সবাই দেখতে পারবে, কিন্তু স্টাফ যোগ করা বা মোছা শুধু অ্যাডমিনের কাজ। অ্যাডমিন পিন দিয়ে আনলক করুন।</p>
+          <div class="gate-row">
+            <input type="password" id="adminPin" inputmode="numeric" maxlength="4" placeholder="••••" aria-label="Admin PIN" autocomplete="off" />
+            <button type="button" class="btn btn-call" id="adminUnlockBtn" data-bn="আনলক করুন" data-en="Unlock">আনলক করুন</button>
+          </div>
+          <p class="sf-err" id="pinErr" hidden data-bn="ভুল পিন — আবার চেষ্টা করুন।" data-en="Wrong PIN — please try again.">ভুল পিন — আবার চেষ্টা করুন।</p>
+        </div>
+
+        <form class="staff-form" id="staffForm" style="display:none">
           <h3 data-bn="➕ নতুন স্টাফ যোগ করুন" data-en="➕ Add a Staff Member">➕ নতুন স্টাফ যোগ করুন</h3>
           <div class="sf-grid">
             <label>
@@ -989,6 +1241,9 @@
             </label>
           </div>
           <button type="submit" class="btn btn-call" data-bn="যোগ করুন" data-en="Add Staff">যোগ করুন</button>
+          <div class="lock-row">
+            <button type="button" class="btn btn-ghost" id="adminLockBtn" data-bn="🔒 লক করুন" data-en="🔒 Lock">🔒 লক করুন</button>
+          </div>
           <p class="sf-note" data-bn="যোগ করা স্টাফ এই ফোন/কম্পিউটারেই সংরক্ষিত থাকে — পেজ বন্ধ করে আবার খুললেও দেখা যাবে। প্রতিটি কার্ডের নিচের 'মুছুন' বোতাম দিয়ে যেকোনো স্টাফ সরিয়ে ফেলতে পারবেন।" data-en="Added staff are saved on this phone/computer — they stay visible even after you close and reopen the page. Use the 'Delete' button under any card to remove a staff member.">যোগ করা স্টাফ এই ফোন/কম্পিউটারেই সংরক্ষিত থাকে — পেজ বন্ধ করে আবার খুললেও দেখা যাবে। প্রতিটি কার্ডের নিচের 'মুছুন' বোতাম দিয়ে যেকোনো স্টাফ সরিয়ে ফেলতে পারবেন।</p>
           <p class="sf-err" id="sfErr" hidden data-bn="অনুগ্রহ করে অন্তত নামটি লিখুন।" data-en="Please enter at least the name.">অনুগ্রহ করে অন্তত নামটি লিখুন।</p>
           <p class="sf-err" id="sfSaveErr" hidden data-bn="সংরক্ষণ করা যায়নি — এই ডিভাইসের জায়গা শেষ হয়ে গেছে হতে পারে। ছোট ছবি দিয়ে আবার চেষ্টা করুন।" data-en="Could not save — this device's storage may be full. Please try again with a smaller photo.">সংরক্ষণ করা যায়নি — এই ডিভাইসের জায়গা শেষ হয়ে গেছে হতে পারে। ছোট ছবি দিয়ে আবার চেষ্টা করুন।</p>
@@ -1007,6 +1262,42 @@
             <a class="btn btn-call" href="tel:+8801952548091" data-bn="📞 হেল্পলাইনে কল করুন" data-en="📞 Call the Helpline">📞 হেল্পলাইনে কল করুন</a>
             <a class="btn btn-call" href="tel:+8801901173670" data-bn="📞 কল করুন: 01901-173670" data-en="📞 Call: 01901-173670">📞 কল করুন: 01901-173670</a>
             <a class="btn btn-wa" href="https://wa.me/8801952548091" target="_blank" rel="noopener" data-bn="💬 WhatsApp করুন" data-en="💬 Message on WhatsApp">💬 WhatsApp করুন</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GOVT HOSPITALS ================= -->
+    <section id="govthosp">
+      <div class="wrap">
+        <h2 class="sec" data-bn="🏥 সরকারি হাসপাতাল" data-en="🏥 Government Hospitals">🏥 সরকারি হাসপাতাল</h2>
+        <p class="sec-sub" data-bn="স্বাস্থ্য অধিদপ্তরের (DGHS) অফিসিয়াল তালিকা অনুযায়ী নম্বর। নম্বরে চাপ দিলেই কল হবে।" data-en="Numbers as per the official list of the Directorate General of Health Services (DGHS). Tap a number to call.">স্বাস্থ্য অধিদপ্তরের (DGHS) অফিসিয়াল তালিকা অনুযায়ী নম্বর। নম্বরে চাপ দিলেই কল হবে।</p>
+        <div class="contact-grid">
+          <div class="ccard">
+            <h3 data-bn="কালীগঞ্জ উপজেলা স্বাস্থ্য কমপ্লেক্স, ঝিনাইদহ" data-en="Kaliganj Upazila Health Complex, Jhenaidah">কালীগঞ্জ উপজেলা স্বাস্থ্য কমপ্লেক্স, ঝিনাইদহ</h3>
+            <p data-bn="মোবাইল (প্রধান):" data-en="Mobile (main):">মোবাইল (প্রধান):</p>
+            <p class="big"><a class="tel" href="tel:+8801730324589">০১৭৩০-৩২৪৫৮৯</a></p>
+            <div class="cta-row">
+              <a class="btn btn-call" href="tel:+8801730324589" data-bn="📞 কল করুন" data-en="📞 Call Now">📞 কল করুন</a>
+            </div>
+          </div>
+          <div class="ccard">
+            <h3 data-bn="ঝিনাইদহ সদর হাসপাতাল (২৫০ শয্যা জেলা হাসপাতাল)" data-en="Jhenaidah Sadar Hospital (250-bed District Hospital)">ঝিনাইদহ সদর হাসপাতাল (২৫০ শয্যা জেলা হাসপাতাল)</h3>
+            <p data-bn="মোবাইল (প্রধান):" data-en="Mobile (main):">মোবাইল (প্রধান):</p>
+            <p class="big"><a class="tel" href="tel:+8801711159335">০১৭১১-১৫৯৩৩৫</a></p>
+            <p><span data-bn="ল্যান্ডফোন:" data-en="Landline:">ল্যান্ডফোন:</span> <a class="tel" href="tel:+88045162202">০৪৫১-৬২২০২</a></p>
+            <div class="cta-row">
+              <a class="btn btn-call" href="tel:+8801711159335" data-bn="📞 কল করুন (মোবাইল)" data-en="📞 Call (Mobile)">📞 কল করুন (মোবাইল)</a>
+            </div>
+          </div>
+          <div class="ccard">
+            <h3 data-bn="যশোর সদর হাসপাতাল (২৫০ শয্যা জেনারেল হাসপাতাল)" data-en="Jessore Sadar Hospital (250-bed General Hospital)">যশোর সদর হাসপাতাল (২৫০ শয্যা জেনারেল হাসপাতাল)</h3>
+            <p data-bn="মোবাইল (প্রধান):" data-en="Mobile (main):">মোবাইল (প্রধান):</p>
+            <p class="big"><a class="tel" href="tel:+8801718071234">০১৭১৮-০৭১২৩৪</a></p>
+            <p><span data-bn="ল্যান্ডফোন:" data-en="Landline:">ল্যান্ডফোন:</span> <a class="tel" href="tel:+88042161090">০৪২১-৬১০৯০</a></p>
+            <div class="cta-row">
+              <a class="btn btn-call" href="tel:+8801718071234" data-bn="📞 কল করুন (মোবাইল)" data-en="📞 Call (Mobile)">📞 কল করুন (মোবাইল)</a>
+            </div>
           </div>
         </div>
       </div>
@@ -1356,6 +1647,86 @@
           noResult.style.display = (!anyVisible && q !== '') ? 'block' : 'none';
         });
 
+        /* ---------- Admin gate for staff editing (same PIN hash as the JDC app) ---------- */
+        var ADMIN_PIN_HASH = '00fcb2d718c2116664250ce295b3d7d73ed9285609d6fef71233da70f637bd65';
+        var adminUnlocked = false;
+        function sha256(ascii) {
+          function rr(v, a) { return (v >>> a) | (v << (32 - a)); }
+          var maxWord = Math.pow(2, 32), i, j, result = '';
+          var words = [], asciiBitLength = ascii.length * 8;
+          var hash = sha256.h = sha256.h || [], k = sha256.k = sha256.k || [];
+          var primeCounter = k.length, isComposite = {};
+          for (var candidate = 2; primeCounter < 64; candidate++) {
+            if (!isComposite[candidate]) {
+              for (i = 0; i < 313; i += candidate) { isComposite[i] = candidate; }
+              hash[primeCounter] = (Math.pow(candidate, .5) * maxWord) | 0;
+              k[primeCounter++] = (Math.pow(candidate, 1 / 3) * maxWord) | 0;
+            }
+          }
+          ascii += '\x80';
+          while (ascii.length % 64 - 56) ascii += '\x00';
+          for (i = 0; i < ascii.length; i++) {
+            j = ascii.charCodeAt(i);
+            if (j >> 8) return '';
+            words[i >> 2] |= j << ((3 - i) % 4) * 8;
+          }
+          words[words.length] = (asciiBitLength / maxWord) | 0;
+          words[words.length] = (asciiBitLength);
+          for (j = 0; j < words.length;) {
+            var w = words.slice(j, j += 16), oldHash = hash;
+            hash = hash.slice(0, 8);
+            for (i = 0; i < 64; i++) {
+              var w15 = w[i - 15], w2 = w[i - 2];
+              var a = hash[0], e = hash[4];
+              var temp1 = hash[7]
+                + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25))
+                + ((e & hash[5]) ^ ((~e) & hash[6]))
+                + k[i]
+                + (w[i] = (i < 16) ? w[i] : (w[i - 16] + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))) | 0);
+              var temp2 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+              hash = [(temp1 + temp2) | 0].concat(hash);
+              hash[4] = (hash[4] + temp1) | 0;
+            }
+            for (i = 0; i < 8; i++) { hash[i] = (hash[i] + oldHash[i]) | 0; }
+          }
+          for (i = 0; i < 8; i++) {
+            for (j = 3; j + 1; j--) {
+              var b = (hash[i] >> (j * 8)) & 255;
+              result += ((b < 16) ? 0 : '') + b.toString(16);
+            }
+          }
+          return result;
+        }
+        function effectivePinHash() {
+          try {
+            var h = localStorage.getItem('jdc_admin_pin_hash');
+            if (h) return h;
+          } catch (e) {}
+          return ADMIN_PIN_HASH;
+        }
+        var staffGate = document.getElementById('staffGate');
+        var staffFormEl = document.getElementById('staffForm');
+        var pinErr = document.getElementById('pinErr');
+        document.getElementById('adminUnlockBtn').addEventListener('click', function () {
+          var p = (document.getElementById('adminPin').value || '').trim();
+          if (p && sha256(p) === effectivePinHash()) {
+            adminUnlocked = true;
+            document.getElementById('adminPin').value = '';
+            pinErr.hidden = true;
+            staffGate.style.display = 'none';
+            staffFormEl.style.display = '';
+            renderStaff();
+          } else {
+            pinErr.hidden = false;
+          }
+        });
+        document.getElementById('adminLockBtn').addEventListener('click', function () {
+          adminUnlocked = false;
+          staffFormEl.style.display = 'none';
+          staffGate.style.display = '';
+          renderStaff();
+        });
+
         /* ---------- Staff add form (saved on this device) ---------- */
         var STAFF_KEY = 'jdc_staff_v1';
         var staffForm = document.getElementById('staffForm');
@@ -1430,7 +1801,7 @@
             persistStaff();
             renderStaff();
           });
-          card.appendChild(del);
+          if (adminUnlocked) card.appendChild(del);
           return card;
         }
         function renderStaff() {
@@ -1646,10 +2017,8 @@
         function collectSerial() {
           var name = document.getElementById('bkName').value.trim();
           var phone = document.getElementById('bkPhone').value.trim();
-          var sel = document.getElementById('bkDoctor');
-          var doctorBn = sel.value;
-          var opt = sel.options[sel.selectedIndex];
-          var doctorEn = opt ? (opt.getAttribute('data-en') || doctorBn) : doctorBn;
+          var age = document.getElementById('bkAge').value.trim();
+          var doctorBn = document.getElementById('bkDoctor').value;
           var date = bkDate.value;
           var note = document.getElementById('bkNote').value.trim();
           var errEl = document.getElementById('bkErr');
@@ -1663,23 +2032,92 @@
             return null;
           }
           errEl.hidden = true;
-          return { name: name, phone: phone, doctorBn: doctorBn, doctorEn: doctorEn, date: date, note: note };
+          return { name: name, phone: phone, age: age, doctorBn: doctorBn, date: date, note: note };
         }
-        document.getElementById('bkSaveBtn').addEventListener('click', function () {
+
+        /* ---------- Online serial booking: writes to Supabase app_state row id=3,
+           the same row the JDC app syncs with. Only the visitor's own
+           confirmation is ever shown — no one else's serials are displayed. ---------- */
+        var SB_URL = 'https://xgapjajzsjzgtkjbqqlu.supabase.co';
+        var SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhnYXBqYWp6c2p6Z3RramJxcWx1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQwODAwNjAsImV4cCI6MjEwOTY1NjA2MH0.OX6Z1c0zAS1lEicKMykXl8s5pgnnTX57uBjn9Ldaeak';
+        var DOC_EN = {
+          'ডাঃ দেবযানী বিশ্বাস': 'Dr. Debyani Biswas',
+          'ডাঃ সুব্রত কুমার বিশ্বাস': 'Dr. Subrata Kumar Biswas',
+          'ডাঃ বাঁধন কুমার সাহা': 'Dr. Badhon Kumar Saha',
+          'ডাঃ রাজ্জু আহমেদ': 'Dr. Razzu Ahmed',
+          'ডাঃ মোঃ নিশাত রায়হান': 'Dr. Md. Nishat Raihan',
+          'ডাঃ মোঃ তরিকুল ইসলাম': 'Dr. Md. Torikul Islam',
+          'ডাঃ রাজিয়া সুলতানা': 'Dr. Razia Sultana',
+          'ডাঃ আব্দুল্লাহ আল মামুন': 'Dr. Abdullah Al Mamun',
+          'ডাঃ মোঃ নাসিম রেজা': 'Dr. Md. Nasim Reza',
+          'ডাঃ মোঃ রাফসানজানী': 'Dr. Md. Rafsanjani',
+          'ডা. মোঃ মামুন পারভেজ': 'Dr. Md. Mamun Parvez'
+        };
+        function sbHeaders(prefer) {
+          var h = { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' };
+          if (prefer) h['Prefer'] = prefer;
+          return h;
+        }
+        function emptyCloudData() {
+          return { serials: [], complaints: [], staff: [], bookings: [], reps: [], drivers: [], donors: [], deletedSerialIds: [], deletedComplaintIds: [], deletedStaffIds: [], deletedBookingIds: [], deletedRepIds: [], deletedDriverIds: [], deletedDonorIds: [], updated_at: null };
+        }
+        async function submitSerialOnce(d) {
+          var getRes = await fetch(SB_URL + '/rest/v1/app_state?id=eq.3&select=data,updated_at', { headers: sbHeaders() });
+          if (!getRes.ok) throw new Error('read failed: ' + getRes.status);
+          var rows = await getRes.json();
+          var rowExists = Array.isArray(rows) && rows.length > 0 && !!rows[0] && !!rows[0].data;
+          var data = rowExists ? rows[0].data : emptyCloudData();
+          if (!Array.isArray(data.serials)) data.serials = [];
+          var count = 0;
+          data.serials.forEach(function (s) { if (s && s.doctor === d.doctorBn && s.date === d.date) count++; });
+          var noteFull = d.note;
+          if (d.age) noteFull = (noteFull ? noteFull + ' · ' : '') + 'বয়স: ' + d.age + ' বছর';
+          var rec = {
+            id: 'id' + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36),
+            name: d.name, phone: d.phone, doctor: d.doctorBn, date: d.date,
+            note: noteFull, age: d.age || '', serialNo: count + 1,
+            status: 'অপেক্ষমাণ', device: 'website', mtime: Date.now(),
+            time: new Date().toLocaleString('bn-BD')
+          };
+          data.serials.push(rec);
+          data.updated_at = new Date().toISOString();
+          if (rowExists) {
+            var patchRes = await fetch(SB_URL + '/rest/v1/app_state?id=eq.3', { method: 'PATCH', headers: sbHeaders('return=representation'), body: JSON.stringify({ data: data, updated_at: data.updated_at }) });
+            if (!patchRes.ok) throw new Error('write failed: ' + patchRes.status);
+            var out = null;
+            try { out = await patchRes.json(); } catch (e) { out = null; }
+            if (!Array.isArray(out) || !out.length) throw new Error('write not confirmed');
+          } else {
+            var postRes = await fetch(SB_URL + '/rest/v1/app_state', { method: 'POST', headers: sbHeaders('return=representation'), body: JSON.stringify({ id: 3, data: data, updated_at: data.updated_at }) });
+            if (!postRes.ok) throw new Error('create failed: ' + postRes.status);
+          }
+          return rec;
+        }
+        var bkSubmitting = false;
+        document.getElementById('bkSubmitBtn').addEventListener('click', async function () {
+          if (bkSubmitting) return;
           var d = collectSerial();
           if (!d) return;
-          subs.push({ id: 'b' + Date.now() + Math.floor(Math.random() * 100000), type: 'serial', name: d.name, phone: d.phone, doctorBn: d.doctorBn, doctorEn: d.doctorEn, date: d.date, note: d.note, at: Date.now() });
           var errEl = document.getElementById('bkErr');
           var okEl = document.getElementById('bkOk');
-          if (!persistSubs()) {
-            subs.pop();
-            showMsg(errEl, okEl, 'সংরক্ষণ করা যায়নি — এই ডিভাইসের জায়গা শেষ হয়ে গেছে হতে পারে।', 'Could not save — this device\'s storage may be full.', false);
-            return;
+          var btn = document.getElementById('bkSubmitBtn');
+          bkSubmitting = true;
+          btn.disabled = true;
+          showMsg(errEl, okEl, '⏳ সিরিয়াল পাঠানো হচ্ছে…', '⏳ Sending your serial…', true);
+          try {
+            var rec;
+            try { rec = await submitSerialOnce(d); }
+            catch (e1) { rec = await submitSerialOnce(d); }
+            document.getElementById('serialForm').reset();
+            var bnMsg = '✅ সিরিয়াল নেওয়া হয়েছে! সিরিয়াল নম্বর: ' + toBn(rec.serialNo) + ' · ডাক্তার: ' + rec.doctor + ' · তারিখ: ' + fmtDate(rec.date, 'bn') + ' · রোগী: ' + rec.name + '। সেন্টার থেকে ফোনে নিশ্চিত করা হবে।';
+            var enMsg = '✅ Serial booked! Serial No: ' + rec.serialNo + ' · Doctor: ' + (DOC_EN[rec.doctor] || rec.doctor) + ' · Date: ' + fmtDate(rec.date, 'en') + ' · Patient: ' + rec.name + '. The center will confirm by phone.';
+            showMsg(errEl, okEl, bnMsg, enMsg, true);
+            okEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          } catch (e2) {
+            showMsg(errEl, okEl, 'দুঃখিত, সিরিয়াল পাঠানো যায়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন, অথবা ফোন করুন: 01952-548091', 'Sorry, the serial could not be sent — please check your internet connection and try again, or call: 01952-548091', false);
           }
-          renderSubs();
-          document.getElementById('serialForm').reset();
-          showMsg(errEl, okEl, '✅ সিরিয়ালটি সংরক্ষণ হয়েছে — নিচের তালিকায় দেখুন।', '✅ Your serial has been saved — see the list below.', true);
-          document.getElementById('inbox').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          bkSubmitting = false;
+          btn.disabled = false;
         });
 
         function collectComplaint() {
